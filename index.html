@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#17253a">
+  <title>Заявка · Поток</title>
+  <link rel="icon" href="mark.svg">
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <header><div class="wrap bar">
+    <div class="identity"><img src="mark.svg" alt="" width="34" height="34">Поток<span>Кабинет покупателя</span></div>
+    <button class="company" id="company" aria-haspopup="dialog" disabled><i data-icon="building"></i><span id="name">Плательщик</span><i data-icon="down"></i></button>
+  </div></header>
+  <div id="loading" class="wrap" role="status">Загружаем заявку…</div>
+  <noscript>Для просмотра заявки включите JavaScript.</noscript>
+  <main class="wrap" hidden>
+    <div class="title">
+      <div class="number"><h1 id="heading"></h1><button id="copy" aria-label="Скопировать номер заявки" title="Скопировать номер заявки"><i data-icon="copy"></i></button></div>
+      <label class="demo"><i data-icon="demo"></i><b>Демо</b><select id="demo" aria-label="Демонстрация этапов заявки">
+        <option value="received">Заявка принята</option>
+        <option value="matching" selected>Подбор товаров</option>
+        <option value="offer">Согласование</option>
+        <option value="packing">Сборка заказа</option>
+        <option value="shipped">Заказ отгружен</option>
+      </select><i data-icon="down"></i></label>
+    </div>
+    <div class="cards" aria-live="polite">
+      <section class="panel process" aria-labelledby="phase">
+        <img src="box.svg" class="box" alt="">
+        <div class="headline"><h2 id="phase"></h2><p id="description"></p><button id="locate"></button></div>
+        <ol id="progress" aria-label="Этапы заявки"></ol>
+      </section>
+      <section class="bill panel" aria-label="Счёт и оплата">
+        <div class="billtop"><h2 id="balance"></h2><span id="paid"></span></div>
+        <strong id="amount"></strong><p id="explainer"></p>
+        <a id="download" href="./invoice-demo.pdf" download="invoice-demo.pdf"><i data-icon="download"></i>Скачать счёт <span>PDF</span></a>
+        <small id="notice"></small>
+      </section>
+    </div>
+    <section class="products panel" id="products" aria-labelledby="items-title">
+      <div class="tools">
+        <h2 id="items-title">Состав заявки</h2>
+        <div id="filters" role="group" aria-label="Отбор позиций"></div>
+        <label class="search"><i data-icon="search"></i><input id="query" type="search" autocomplete="off" placeholder="Поиск по товарам" aria-label="Поиск по названию или артикулу"></label>
+      </div>
+      <div role="status" id="result" class="sr"></div>
+      <table>
+        <thead><tr><th scope="col">Запрос и предложение поставщика</th><th scope="col">Кол-во</th><th scope="col">Цена за ед.</th><th scope="col">Сумма</th><th scope="col">Отгрузка</th><th scope="col"><span class="sr">Подробнее</span></th></tr></thead>
+        <tbody id="lines"></tbody>
+      </table>
+      <div id="empty" hidden><h3>Товаров не найдено</h3><button id="clear">Сбросить поиск и фильтры</button></div>
+      <div class="summary" id="summary"></div>
+    </section>
+    <footer><button id="details"><i data-icon="building"></i>Реквизиты плательщика</button><span>Учебная заявка · Все реквизиты вымышлены</span></footer>
+  </main>
+  <dialog id="dialog" aria-labelledby="dialog-title">
+    <div class="dialogtop"><h2 id="dialog-title"></h2><button aria-label="Закрыть" id="close" autofocus><i data-icon="close"></i></button></div>
+    <div id="content"></div>
+  </dialog>
+  <div role="status" id="toast"></div>
+</body></html>

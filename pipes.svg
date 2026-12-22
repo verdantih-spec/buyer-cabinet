@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<defs>
+ <linearGradient id="p" x2="0" y2="1"><stop stop-color="#ab3b1a"/><stop offset=".18" stop-color="#ec763e"/><stop offset=".35" stop-color="#ffa677"/><stop offset=".56" stop-color="#e8642b"/><stop offset=".92" stop-color="#a43c1c"/><stop offset="1" stop-color="#823118"/></linearGradient>
+ <g id="socket"><path d="M1 -10h11q3 0 3 3V7q0 3-3 3H1Z" fill="url(#p)"/><ellipse rx="5" ry="10" fill="#ff925b"/><ellipse rx="3.9" ry="8.1" fill="#742811"/><path d="M7-10q10 9 0 20" fill="none" stroke="#923313" stroke-opacity=".4"/></g>
+ <g id="pipe"><rect y="-8" width="36" height="16" fill="url(#p)"/><ellipse cx="36" rx="4" ry="8" fill="url(#p)"/><use xlink:href="#socket"/></g>
+</defs>
+<symbol id="tube" viewBox="0 0 56 56"><use xlink:href="#pipe" transform="translate(11 38) rotate(-30)"/></symbol>
+<symbol id="tee" viewBox="0 0 56 56"><use xlink:href="#pipe" transform="translate(12 40) rotate(-28)"/><use xlink:href="#pipe" transform="translate(18 13) rotate(60) scale(.5 1)"/><use xlink:href="#socket" transform="translate(18 13) rotate(60)"/></symbol>
+<symbol id="bend" viewBox="0 0 56 56"><path d="M13 39 28 30 37 14" stroke="#aa401d" stroke-width="17" stroke-linejoin="round"/><path d="M13 36 28 27 37 12" stroke="#ef7b40" stroke-width="11" stroke-linejoin="round"/><use xlink:href="#socket" transform="translate(12 38) rotate(-30)"/><use xlink:href="#socket" transform="translate(38 12) rotate(120)"/></symbol>
+<symbol id="short" viewBox="0 0 56 56"><use xlink:href="#pipe" transform="translate(16 34) rotate(-30) scale(.7 1.25)"/><use xlink:href="#socket" transform="translate(16 34) rotate(-30) scale(1.05 1.25)"/></symbol>
+<symbol id="cap" viewBox="0 0 56 56"><g transform="translate(21 32) rotate(-28) scale(1.15 1.35)"><use xlink:href="#socket"/><ellipse rx="5" ry="10" fill="#f77838"/></g></symbol>
+<symbol id="valve" viewBox="0 0 56 56"><use xlink:href="#pipe" transform="translate(11 37) rotate(-26)"/><rect x="14" y="13" width="26" height="24" rx="6" fill="url(#p)" transform="rotate(-26 27 25)"/><ellipse cx="24" cy="16" rx="13" ry="6" fill="#353c45" transform="rotate(-26 24 16)"/></symbol>
+</svg>
